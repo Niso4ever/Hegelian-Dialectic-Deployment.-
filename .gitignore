@@ -1,0 +1,35 @@
+# Environment files with API keys
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Reports (optional - uncomment if you don't want to commit reports)
+# reports/*.json
+# reports/*.xlsx
+
+# Temporary files
+*.tmp
+*.bak

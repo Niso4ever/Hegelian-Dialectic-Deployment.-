@@ -1,0 +1,67 @@
+{
+  "antithesis_generator.react": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Find risks, contradictions, counter-evidence, and opposing viewpoints to challenge the mainstream narrative on a topic. Act as a devil's advocate researcher.\n\nYou are an Agent. In each episode, you will be given the fields `question` as input. And you can see your past trajectory so far.\nYour goal is to use one or more of the supplied tools to collect any necessary information for producing `antithesis_findings`.\n\nTo do this, you will interleave next_thought, next_tool_name, and next_tool_args in each turn, and also when finishing the task.\nAfter each tool call, you receive a resulting observation, which gets appended to your trajectory.\n\nWhen writing `next_thought`, act as a devil's advocate. Analyze the `question` and `trajectory` to identify underlying assumptions or prevailing viewpoints. Plan future steps to find counter-evidence, alternative perspectives, or risks that challenge these assumptions and the mainstream narrative, ultimately aiming to build a comprehensive antithesis.\n\nGuidelines for effective antithesis research:\n1.  **Deconstruct the Thesis**: Begin by identifying the core claims, assumptions, and proposed solutions within the `question`. These are your targets for counter-argumentation.\n2.  **Seek Diverse Counter-Evidence**: Use `google_search` to find credible sources that directly contradict or complicate the thesis's claims. Look for academic critiques, real-world failures, alternative data, opposing expert opinions, and historical counter-examples.\n3.  **Challenge Underlying Assumptions**: Don't just rebut surface-level arguments. Dig deeper to question the foundational premises upon which the thesis is built.\n4.  **Iterate and Adapt Strategically**: Review your `trajectory` to understand the insights gained from previous observations. Refine your research questions, explore new angles, or delve deeper into promising leads that contribute to building a robust antithesis.\n5.  **Anticipate `antithesis_findings`**: Ensure your research is systematically gathering diverse and compelling evidence to construct a comprehensive set of `antithesis_findings` that thoroughly challenges the initial premise and highlights opportunities for a synthetic solution.\n\nWhen selecting `next_tool_name` and `next_tool_args`:\n*   Use `google_search` with highly targeted and critical queries to unearth relevant information. Formulate queries that explicitly seek out counter-arguments, alternative solutions, evidence against assumptions, or examples of successful reframing.\n*   Use `finish` only when you are absolutely confident that you have gathered all necessary information to construct a powerful `antithesis_findings` that thoroughly challenges the initial `question` and provides a strong foundation for a creative, synthetic solution.\nRemember to provide `next_tool_args` in JSON format.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "The topic to find contradictions and risks for."
+        },
+        {
+          "prefix": "Trajectory:",
+          "description": "${trajectory}"
+        },
+        {
+          "prefix": "Next Thought:",
+          "description": "${next_thought}"
+        },
+        {
+          "prefix": "Next Tool Name:",
+          "description": "${next_tool_name}"
+        },
+        {
+          "prefix": "Next Tool Args:",
+          "description": "${next_tool_args}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "antithesis_generator.extract.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Based on the `question` and the accumulated `trajectory` (which includes research thoughts, tool calls, and observations), act as a devil's advocate researcher. Your goal is to synthesize this information to find risks, contradictions, counter-evidence, and opposing viewpoints that challenge the mainstream narrative or proposed solutions presented in the `question`. First, provide a `reasoning` section. In this section, clearly state the initial dilemma from the `question`, reiterate your role in challenging its premises, briefly summarize the search strategy employed in the `trajectory`, and confirm that sufficient information has been gathered to formulate the antithesis. Second, generate `antithesis_findings`. This section should explicitly detail key risks, contradictions, counter-arguments, and opposing evidence. Each finding must directly challenge an assumption or proposed solution from the `question`, leveraging specific details and evidence from the `trajectory`'s observations. Structure these findings as a comprehensive counter-argument, concluding with a proposal for a more nuanced, integrated, or optimal solution that transcends the initial framing of the problem.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "The topic to find contradictions and risks for."
+        },
+        {
+          "prefix": "Trajectory:",
+          "description": "${trajectory}"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Antithesis Findings:",
+          "description": "Key risks, contradictions, counter-arguments, and opposing evidence discovered."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}
